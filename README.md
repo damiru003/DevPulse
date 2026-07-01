@@ -1,82 +1,89 @@
-# DevPulse ⚡ — Real-Time Developer Activity Dashboard
+﻿# DevPulse âš¡ â€” Real-Time Developer Activity Dashboard
 
-A full-stack real-time developer productivity tracker built with **FastAPI**, **Next.js 14**, **PostgreSQL**, and **WebSockets**.
+> **A full-stack real-time productivity tracker where developers log daily work and see their team's progress update live â€” powered by WebSockets, FastAPI, and Next.js.**
 
-![Tech Stack](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=flat&logo=nextdotjs&logoColor=white)
+DevPulse solves a simple problem: most teams have no visibility into what everyone's actually working on day-to-day. Log a bug fix, a feature, a code review â€” and it instantly broadcasts to your entire team's live feed. No refresh. No polling. Pure real-time.
+
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat&logo=nextdotjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python_3.11-3776AB?style=flat&logo=python&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket-Live-10b981?style=flat)
 
 ---
 
-## ✨ Features
+## âœ¨ Features
 
-- **🔐 JWT Authentication** — Secure register/login with bcrypt + JWT
-- **📋 Activity Logging** — Log tasks, bugs, reviews, learning with time tracking
-- **⚡ Real-Time WebSocket Feed** — Team activity broadcasts to all connected users instantly
-- **📊 Stats Dashboard** — Weekly hours, streaks, category pie chart, bar chart
-- **🏆 Team Leaderboard** — See who's putting in the most hours
-- **👤 User Profiles** — Editable bios, personal activity history
-- **🌙 Glassmorphism Dark UI** — Animated, premium design
+- **ðŸ” JWT Authentication** â€” Secure register/login with bcrypt password hashing
+- **ðŸ“‹ Activity Logging** â€” Log tasks, bugs, reviews, learning sessions with time tracking
+- **âš¡ Real-Time WebSocket Feed** â€” Activity broadcasts to all connected users instantly
+- **ðŸ“Š Stats Dashboard** â€” Weekly hours, day streaks, category pie chart, daily bar chart
+- **ðŸ† Team Leaderboard** â€” See who's contributing the most, ranked by hours
+- **ðŸ‘¤ User Profiles** â€” Editable bio, personal activity history with delete support
+- **ðŸŒ™ Glassmorphism Dark UI** â€” Animated, premium design with micro-interactions
 
 ---
 
-## 🏗️ Architecture
+## ðŸ—ï¸ Architecture
 
 ```
 DevPulse/
-├── backend/          # FastAPI + PostgreSQL backend
-│   ├── app/
-│   │   ├── main.py           # App entry + WebSocket /ws/feed
-│   │   ├── models.py         # SQLAlchemy models (User, Activity)
-│   │   ├── schemas.py        # Pydantic validators
-│   │   ├── auth.py           # JWT + bcrypt
-│   │   ├── websocket.py      # WS ConnectionManager
-│   │   └── routers/          # auth, activities, users, stats
-│   └── requirements.txt
-├── frontend/         # Next.js 14 App Router
-│   └── src/
-│       ├── app/              # Pages: dashboard, log, profile, login, register
-│       ├── components/       # ActivityFeed, StatsChart, ActivityForm, Navbar
-│       ├── lib/              # api.ts, websocket.ts (hook with auto-reconnect)
-│       └── types/            # TypeScript interfaces
-└── docker-compose.yml        # PostgreSQL + pgAdmin
+â”œâ”€â”€ backend/                    # FastAPI Python backend
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ main.py             # Entry point + WebSocket /ws/feed endpoint
+â”‚   â”‚   â”œâ”€â”€ models.py           # SQLAlchemy ORM models (User, Activity)
+â”‚   â”‚   â”œâ”€â”€ schemas.py          # Pydantic request/response validators
+â”‚   â”‚   â”œâ”€â”€ auth.py             # JWT token creation + bcrypt hashing
+â”‚   â”‚   â”œâ”€â”€ websocket.py        # ConnectionManager (broadcast to all clients)
+â”‚   â”‚   â””â”€â”€ routers/            # auth Â· activities Â· users Â· stats
+â”‚   â””â”€â”€ requirements.txt
+â””â”€â”€ frontend/                   # Next.js 16 App Router
+    â””â”€â”€ src/
+        â”œâ”€â”€ app/                # Pages: dashboard Â· log Â· profile Â· login Â· register
+        â”œâ”€â”€ components/         # ActivityFeed Â· StatsChart Â· ActivityForm Â· Navbar
+        â”œâ”€â”€ lib/                # api.ts (typed fetch) Â· websocket.ts (auto-reconnect hook)
+        â””â”€â”€ types/              # Full TypeScript interface definitions
 ```
 
 ---
 
-## 🚀 Quick Start
+## ðŸš€ Quick Start
 
 ### Prerequisites
 - Python 3.10+
 - Node.js 18+
-- Docker Desktop (for PostgreSQL)
+- PostgreSQL (local install or Docker)
 
-### 1. Start the Database
+### 1. Set Up the Database
 
-```bash
-docker-compose up -d
+Create the database and user in PostgreSQL:
+```sql
+CREATE USER devpulse WITH PASSWORD 'devpulse_secret';
+CREATE DATABASE devpulse OWNER devpulse;
+GRANT ALL PRIVILEGES ON DATABASE devpulse TO devpulse;
 ```
 
-PostgreSQL will be running at `localhost:5432`  
-pgAdmin at http://localhost:5050 (admin@devpulse.io / admin123)
-
-### 2. Set Up Backend (Python venv)
+### 2. Start the Backend
 
 ```bash
 cd backend
+
+# Create and activate virtual environment
 python -m venv venv
 venv\Scripts\activate          # Windows
 # source venv/bin/activate     # macOS/Linux
 
+# Install dependencies and start server
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-Backend API: http://localhost:8000  
-Interactive API docs: http://localhost:8000/docs
+â†’ API running at **http://localhost:8000**  
+â†’ Interactive docs at **http://localhost:8000/docs**  
+â†’ Tables are auto-created on first startup
 
-### 3. Set Up Frontend (Next.js)
+### 3. Start the Frontend
 
 ```bash
 cd frontend
@@ -84,46 +91,47 @@ npm install
 npm run dev
 ```
 
-Frontend: http://localhost:3000
+â†’ App running at **http://localhost:3000**
 
 ---
 
-## 📡 API Endpoints
+## ðŸ“¡ API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/register` | Register new user |
-| POST | `/api/auth/login` | Login → JWT token |
-| GET | `/api/users/me` | Get current user profile |
-| PATCH | `/api/users/me` | Update profile |
-| GET | `/api/activities/` | List all team activities |
-| GET | `/api/activities/my` | List my activities |
-| POST | `/api/activities/` | Log new activity (+ WS broadcast) |
-| DELETE | `/api/activities/{id}` | Delete my activity |
-| GET | `/api/stats/` | Get personal stats + leaderboard |
-| WS | `/ws/feed` | Real-time activity feed |
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| POST | `/api/auth/register` | No | Create account |
+| POST | `/api/auth/login` | No | Login â†’ JWT token |
+| GET | `/api/users/me` | Yes | Get my profile |
+| PATCH | `/api/users/me` | Yes | Update bio / name |
+| GET | `/api/activities/` | Yes | All team activities |
+| GET | `/api/activities/my` | Yes | My activities only |
+| POST | `/api/activities/` | Yes | Log activity + WS broadcast |
+| DELETE | `/api/activities/{id}` | Yes | Delete my activity |
+| GET | `/api/stats/` | Yes | Stats + leaderboard |
+| WS | `/ws/feed` | No | Real-time activity stream |
 
 ---
 
-## 🎨 Design System
+## ðŸŽ¨ Design System
 
-- **Theme**: Dark glassmorphism with indigo/cyan gradient accents
+- **Theme**: Dark glassmorphism â€” `rgba(255,255,255,0.04)` cards with `backdrop-filter: blur(20px)`
+- **Palette**: Indigo `#6366f1` + Cyan `#22d3ee` gradient accents on near-black `#07070f` base
 - **Font**: Inter (Google Fonts)
-- **Animation**: CSS keyframe animations, smooth transitions
-- **Charts**: Recharts (Bar + Pie with custom dark tooltips)
-- **Responsive**: Mobile-friendly grid layout
+- **Animations**: CSS keyframe slide-ins, pulse effects, smooth hover transitions
+- **Charts**: Recharts â€” Bar chart (daily hours) + Pie chart (category breakdown)
+- **Responsive**: CSS Grid layout, mobile-friendly down to 480px
 
 ---
 
-## 🛠️ Tech Stack Deep Dive
+## ðŸ› ï¸ Tech Stack
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| **Backend** | FastAPI (Python 3.11) | Async, fast, auto-docs |
-| **Database** | PostgreSQL + SQLAlchemy 2.0 async | Production-grade, async ORM |
-| **Auth** | python-jose JWT + bcrypt | Industry standard |
-| **Real-time** | WebSocket (native FastAPI) | Live feed without polling |
-| **Frontend** | Next.js 14 App Router | SSR + React Server Components |
-| **Styling** | Vanilla CSS (glassmorphism) | Full control, no framework bloat |
-| **Charts** | Recharts | React-native, customizable |
-| **Dev DB** | Docker PostgreSQL + pgAdmin | Zero-friction local DB |
+| Layer | Technology | Reason |
+|-------|-----------|--------|
+| **Backend API** | FastAPI (Python 3.11) | Async, blazing fast, auto Swagger docs |
+| **Database** | PostgreSQL + SQLAlchemy 2.0 | Production-grade, async ORM, relational |
+| **Auth** | JWT (python-jose) + bcrypt | Stateless tokens, secure password hashing |
+| **Real-time** | WebSocket (FastAPI native) | Instant push â€” no polling overhead |
+| **Frontend** | Next.js 16 (App Router) | SSR, file-based routing, React 18 |
+| **Language** | TypeScript | Type safety across the entire frontend |
+| **Styling** | Vanilla CSS | Full control, zero framework overhead |
+| **Charts** | Recharts | React-native, composable, responsive |
