@@ -1,0 +1,23 @@
+# ── Python ─────────────────────────────────────────────
+backend/venv/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.env
+*.egg-info/
+
+# ── Node / Next.js ──────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/next-env.d.ts
+
+# ── Database / Setup ────────────────────────────────────
+setup.sql
+*.sql
+
+# ── OS / Editor ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+.vscode/settings.json
